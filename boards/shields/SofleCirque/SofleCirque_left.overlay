@@ -5,6 +5,7 @@
  */
 
 #include "SofleCirque.dtsi"
+#include <input/processors.dtsi>
 
 / {
     // El Cirque se alimenta del pin VCC (ext power). Por defecto ZMK solo espera
@@ -31,8 +32,18 @@
     status = "okay";
 };
 
+// Velocidad del Cirque: zip_xy_scaler <multiplicador divisor>
+//   Normal:    x1.5 (3/2) para cruzar dos monitores 2K con menos esfuerzo.
+//   Precision: x0.5 (1/2) mientras se mantiene Raise (pulgar derecho),
+//              para seleccionar texto o mover cosas pixel a pixel.
 &glidepoint_listener {
     status = "okay";
+    input-processors = <&zip_xy_scaler 3 2>;
+
+    precision {
+        layers = <2>; // RAISE
+        input-processors = <&zip_xy_scaler 1 2>;
+    };
 };
 
 &left_encoder {
