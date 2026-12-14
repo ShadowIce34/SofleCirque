@@ -10,6 +10,16 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/zmk-oled-brightness/oled-brightness.h>
+
+// Atajos de brillo/contraste de la OLED (modulo zmk-oled-brightness).
+// Son acciones globales: cambian la pantalla de ambas mitades.
+#define OLED_DOWN    &ol_cons ZMK_OLED_CONTRAST_DOWN 16
+#define OLED_UP      &ol_cons ZMK_OLED_CONTRAST_UP 16
+#define OLED_TOGGLE  &ol_pwr ZMK_OLED_POWER_TOGGLE
+#define OLED_LOW     &ol_prof ZMK_OLED_POWER_PROFILE_LOW
+#define OLED_NORMAL  &ol_prof ZMK_OLED_POWER_PROFILE_DEFAULT
+#define OLED_HIGH    &ol_prof ZMK_OLED_POWER_PROFILE_HIGH
 
 #define BASE 0
 #define LOWER 1
@@ -17,6 +27,23 @@
 #define ADJUST 3
 
 / {
+    behaviors {
+        ol_cons: ol_cons {
+            compatible = "zmk-oled-brightness,behavior-oled-contrast-step";
+            #binding-cells = <2>;
+        };
+
+        ol_pwr: ol_pwr {
+            compatible = "zmk-oled-brightness,behavior-oled-power";
+            #binding-cells = <1>;
+        };
+
+        ol_prof: ol_prof {
+            compatible = "zmk-oled-brightness,behavior-oled-power-profile";
+            #binding-cells = <1>;
+        };
+    };
+
     // Activate ADJUST layer by pressing raise and lower
 
     conditional_layers {
@@ -100,16 +127,16 @@
         adjust_layer {
             // ----------------------------------------------------------------------------------------------------------------------------
             // | BTCLR  |  BT1    |  BT2    |   BT3   |   BT4   |   BT5   |                  |      |      |       |      |       |       |
-            // | EXTPWR | RGB_HUD | RGB_HUI | RGB_SAD | RGB_SAI | RGB_EFF |                  |      |      |       |      |       |       |
-            // |        | RGB_BRD | RGB_BRI |         |         |         |                  |      |      |       |      |       |       |
+            // | EXTPWR | RGB_HUD | RGB_HUI | RGB_SAD | RGB_SAI | RGB_EFF |                  |OLED- |OLED+ |OLEDon |      |       |       |
+            // |        | RGB_BRD | RGB_BRI |         |         |         |                  |OLlow |OLnorm|OLhigh |      |       |       |
             // |        |         |         |         |         |         | RGB_TOG | |      |      |      |       |      |       |       |
             //                    |         |         |         |         |         | |      |      |      |       |      |
 
             display-name = "adjust";
             bindings = <
 &bt BT_CLR         &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4                               &none  &none  &none  &none  &none  &none
-&ext_power EP_TOG  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_EFF                            &none  &none  &none  &none  &none  &none
-&none              &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &none            &none            &none                                      &none  &none  &none  &none  &none  &none
+&ext_power EP_TOG  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_EFF                            OLED_DOWN  OLED_UP      OLED_TOGGLE  &none  &none  &none
+&none              &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &none            &none            &none                                      OLED_LOW   OLED_NORMAL  OLED_HIGH    &none  &none  &none
 &none              &none            &none            &none            &none            &none            &rgb_ug RGB_TOG    &none  &none  &none  &none  &none  &none  &none
                                     &none            &none            &none            &none            &none              &none  &none  &none  &none  &none
             >;

@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: petejohanson
       url-base: https://github.com/petejohanson
+    - name: mctechnology17
+      url-base: https://github.com/mctechnology17
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
@@ -14,5 +16,13 @@ manifest:
     - name: cirque-input-module
       remote: petejohanson
       revision: main
+    # Widgets y animaciones para la OLED (rama compatible con ZMK v0.3)
+    - name: zmk-nice-oled
+      remote: mctechnology17
+      revision: zmk-v0.3
+    # Control de brillo/contraste de la OLED desde el keymap
+    - name: zmk-oled-brightness
+      remote: mctechnology17
+      revision: zmk-v0.3
   self:
     path: config
