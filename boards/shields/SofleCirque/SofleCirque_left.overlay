@@ -5,7 +5,9 @@
  */
 
 #include "SofleCirque.dtsi"
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
+#include <behaviors/input_gestures_accel.dtsi>
 
 / {
     // El Cirque se alimenta del pin VCC (ext power). Por defecto ZMK solo espera
@@ -32,13 +34,25 @@
     status = "okay";
 };
 
-// Velocidad del Cirque: zip_xy_scaler <multiplicador divisor>
-//   Normal:    x1.5 (3/2) para cruzar dos monitores 2K con menos esfuerzo.
-//   Precision: x0.5 (1/2) mientras se mantiene Raise (pulgar derecho),
-//              para seleccionar texto o mover cosas pixel a pixel.
+// Aceleracion: movimiento lento = preciso, movimiento rapido = recorre mucho.
+//   min-factor/max-factor en milesimas (800 = x0.8, 3000 = x3.0).
+//   speed-threshold/speed-max en cuentas por segundo.
+&pointer_accel {
+    input-type = <INPUT_EV_REL>;
+    min-factor = <800>;
+    max-factor = <3000>;
+    speed-threshold = <1200>;
+    speed-max = <6000>;
+    acceleration-exponent = <2>;
+    track-remainders;
+};
+
+// Normal:    con aceleracion (arriba).
+// Precision: x0.5 fijo, sin aceleracion, mientras se mantiene Raise
+//            (pulgar derecho), para seleccionar texto o mover pixel a pixel.
 &glidepoint_listener {
     status = "okay";
-    input-processors = <&zip_xy_scaler 3 2>;
+    input-processors = <&pointer_accel>;
 
     precision {
         layers = <2>; // RAISE
