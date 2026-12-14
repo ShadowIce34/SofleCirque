@@ -21,6 +21,9 @@
 #define OLED_NORMAL  &ol_prof ZMK_OLED_POWER_PROFILE_DEFAULT
 #define OLED_HIGH    &ol_prof ZMK_OLED_POWER_PROFILE_HIGH
 
+// Velocidad del scroll del encoder derecho (ver scroll_encoder abajo)
+#define SCROLL_SPEED 70
+
 #define BASE 0
 #define LOWER 1
 #define RAISE 2
@@ -67,12 +70,15 @@
 
         // Scroll real del mouse con el encoder (como la rueda del mouse).
         // Primer binding = giro a la derecha, segundo = giro a la izquierda.
-        // tap-ms controla cuanto scrollea cada paso: mas alto = mas rapido.
+        // &msc usa velocidad en "pasos de rueda por segundo" y emite un paso cada
+        // 16 ms. Con tap-ms = 20 cada clic del encoder dura un solo ciclo:
+        // pasos por clic = SCROLL_SPEED * 16 / 1000  ->  70 * 0.016 = ~1 paso.
+        // Para scrollear mas por clic: 130 = ~2 pasos, 190 = ~3 pasos.
         scroll_encoder: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
-            tap-ms = <30>;
+            bindings = <&msc MOVE_Y(SCROLL_SPEED)>, <&msc MOVE_Y(-SCROLL_SPEED)>;
+            tap-ms = <20>;
         };
     };
 
