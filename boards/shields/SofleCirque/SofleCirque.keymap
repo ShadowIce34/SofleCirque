@@ -28,6 +28,28 @@
 
 / {
     behaviors {
+        // El modulo zmk-oled-brightness necesita sus 7 acciones definidas,
+        // aunque no todas se usen en el keymap.
+        ol_con: ol_con {
+            compatible = "zmk-oled-brightness,behavior-oled-contrast";
+            #binding-cells = <1>;
+        };
+
+        ol_cond: ol_cond {
+            compatible = "zmk-oled-brightness,behavior-oled-contrast-default";
+            #binding-cells = <0>;
+        };
+
+        ol_brt: ol_brt {
+            compatible = "zmk-oled-brightness,behavior-oled-brightness";
+            #binding-cells = <1>;
+        };
+
+        ol_brts: ol_brts {
+            compatible = "zmk-oled-brightness,behavior-oled-brightness-step";
+            #binding-cells = <2>;
+        };
+
         ol_cons: ol_cons {
             compatible = "zmk-oled-brightness,behavior-oled-contrast-step";
             #binding-cells = <2>;
