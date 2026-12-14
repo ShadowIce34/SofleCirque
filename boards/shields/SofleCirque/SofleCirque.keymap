@@ -42,6 +42,16 @@
             compatible = "zmk-oled-brightness,behavior-oled-power-profile";
             #binding-cells = <1>;
         };
+
+        // Scroll real del mouse con el encoder (como la rueda del mouse).
+        // Primer binding = giro a la derecha, segundo = giro a la izquierda.
+        // tap-ms controla cuanto scrollea cada paso: mas alto = mas rapido.
+        scroll_encoder: scroll_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+            tap-ms = <30>;
+        };
     };
 
     // Activate ADJUST layer by pressing raise and lower
@@ -78,7 +88,7 @@
 
             sensor-bindings =
                 <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>,
-                <&inc_dec_kp UP_ARROW DOWN_ARROW>;
+                <&scroll_encoder>;
         };
 
         lower_layer {
