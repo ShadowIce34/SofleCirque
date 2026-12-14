@@ -6,6 +6,16 @@
 
 #include "SofleCirque.dtsi"
 
+/ {
+    // El Cirque se alimenta del pin VCC (ext power). Por defecto ZMK solo espera
+    // 50 ms tras encenderlo y el driver del Cirque se inicia una sola vez justo
+    // despues: si el Cirque aun no esta listo, queda sin funcionar.
+    // Damos mas margen para que arranque siempre.
+    EXT_POWER {
+        init-delay-ms = <500>;
+    };
+};
+
 &kscan0 {
     col-gpios
         = <&pro_micro 19 GPIO_ACTIVE_HIGH>
