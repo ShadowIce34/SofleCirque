@@ -106,6 +106,9 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(4,5) RC(4,6) RC(3,6) RC(3,7) 
         sensitivity = "2x";
         sleep;
         //no-taps;
-        y-invert; 
+        // Cirque montado girado 180 grados: se invierten ambos ejes respecto al
+        // montaje original (que llevaba solo y-invert). Para volver al original:
+        // quitar x-invert y poner y-invert.
+        x-invert;
     };
 };
