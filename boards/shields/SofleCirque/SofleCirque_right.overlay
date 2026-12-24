@@ -50,3 +50,12 @@
 &glidepoint {
     status = "disabled";
 };
+
+// Resistencias internas en SDA/SCL. Sin trackball ni OLED no hay nada que
+// mantenga las lineas en alto y una consulta I2C puede tardar hasta 500 ms,
+// frenando las teclas. Asi el fallo se detecta al instante.
+&i2c0_default {
+    group1 {
+        bias-pull-up;
+    };
+};
