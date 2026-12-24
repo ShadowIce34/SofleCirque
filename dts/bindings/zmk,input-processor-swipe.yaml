@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Convierte un giro claro hacia un lado (eje X) en una pulsacion de tecla.
+  Consume todo el movimiento en X; el eje Y pasa sin cambios.
+
+compatible: "zmk,input-processor-swipe"
+
+include: ip_zero_param.yaml
+
+properties:
+  bindings:
+    type: phandle-array
+    required: true
+    description: Dos acciones, <izquierda>, <derecha>
+
+  threshold:
+    type: int
+    default: 10
+    description: Cuanto hay que girar la bola para que cuente
+
+  reset-ms:
+    type: int
+    default: 250
+    description: Pausa necesaria para poder hacer otro cambio

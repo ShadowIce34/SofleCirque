@@ -8,6 +8,7 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
+#include <dt-bindings/zmk/keys.h>
 #include <behaviors/input_gestures_accel.dtsi>
 
 / {
@@ -66,16 +67,27 @@
 };
 
 // Trackball de la mitad derecha. Presionar la bola es clic izquierdo.
-//   Normal:            solo scroll vertical (zip_x_scaler 0 1 anula los lados).
+//   Normal:            arriba/abajo hace scroll; izquierda/derecha cambia de
+//                      pestana (Ctrl+Shift+Tab / Ctrl+Tab), una por giro.
 //   Manteniendo Lower: scroll vertical y horizontal.
 // La trackball esta montada girada 90 grados: TRACKBALL_ROTATION lo corrige.
 // Velocidad: zip_scroll_scaler <multiplicador divisor>
 #define TRACKBALL_ROTATION (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)
 
+/ {
+    tab_swipe: tab_swipe {
+        compatible = "zmk,input-processor-swipe";
+        #input-processor-cells = <0>;
+        bindings = <&kp LC(LS(TAB))>, <&kp LC(TAB)>;
+        threshold = <10>; // mas alto = hay que girar mas
+        reset-ms = <250>; // pausa para poder hacer otro cambio
+    };
+};
+
 &trackball_listener {
     status = "okay";
     input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
-                       <&zip_x_scaler 0 1>,
+                       <&tab_swipe>,
                        <&zip_xy_to_scroll_mapper>,
                        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
                        <&zip_scroll_scaler 1 3>;
