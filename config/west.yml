@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/mctechnology17
     - name: oleksandrmaslov
       url-base: https://github.com/oleksandrmaslov
+    - name: michaelcoquet
+      url-base: https://github.com/michaelcoquet
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
@@ -31,5 +33,9 @@ manifest:
     - name: zmk-pointing-acceleration
       remote: oleksandrmaslov
       revision: 0da8f97f8f2abb18fcc9d488b25357511922cf32
+    # Trackball Pimoroni PIM447 (I2C 0x0A), fijado a un commit concreto
+    - name: zmk-driver-pim447
+      remote: michaelcoquet
+      revision: 9713fb6b1b88f332a725040f2ab0a7a4993dee86
   self:
     path: config

@@ -24,3 +24,29 @@
 &right_encoder {
     status = "okay";
 };
+
+
+/ {
+    // Dar tiempo a que la trackball arranque tras encender VCC
+    EXT_POWER {
+        init-delay-ms = <500>;
+    };
+};
+
+// Trackball Pimoroni PIM447. Sin int-gpios: se consulta por I2C cada 15 ms.
+&pro_micro_i2c {
+    trackball: trackball@a {
+        compatible = "pimoroni,pim447";
+        reg = <0x0a>;
+        poll-interval-ms = <15>;
+    };
+};
+
+&trackball_split {
+    device = <&trackball>;
+};
+
+// El Cirque esta en la izquierda: que esta mitad no intente iniciarlo
+&glidepoint {
+    status = "disabled";
+};

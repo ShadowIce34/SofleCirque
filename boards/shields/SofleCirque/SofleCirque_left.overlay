@@ -7,6 +7,7 @@
 #include "SofleCirque.dtsi"
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
 #include <behaviors/input_gestures_accel.dtsi>
 
 / {
@@ -62,4 +63,13 @@
 
 &left_encoder {
     status = "okay";
+};
+
+// Trackball de la mitad derecha: scroll vertical y horizontal; presionar la
+// bola es clic izquierdo. Velocidad: zip_scroll_scaler <multiplicador divisor>
+&trackball_listener {
+    status = "okay";
+    input-processors = <&zip_xy_to_scroll_mapper>,
+                       <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
+                       <&zip_scroll_scaler 1 3>;
 };
