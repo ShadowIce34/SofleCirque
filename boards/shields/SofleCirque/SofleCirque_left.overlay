@@ -65,11 +65,26 @@
     status = "okay";
 };
 
-// Trackball de la mitad derecha: scroll vertical y horizontal; presionar la
-// bola es clic izquierdo. Velocidad: zip_scroll_scaler <multiplicador divisor>
+// Trackball de la mitad derecha. Presionar la bola es clic izquierdo.
+//   Normal:            solo scroll vertical (zip_x_scaler 0 1 anula los lados).
+//   Manteniendo Lower: scroll vertical y horizontal.
+// La trackball esta montada girada 90 grados: TRACKBALL_ROTATION lo corrige.
+// Velocidad: zip_scroll_scaler <multiplicador divisor>
+#define TRACKBALL_ROTATION (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)
+
 &trackball_listener {
     status = "okay";
-    input-processors = <&zip_xy_to_scroll_mapper>,
+    input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
+                       <&zip_x_scaler 0 1>,
+                       <&zip_xy_to_scroll_mapper>,
                        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
                        <&zip_scroll_scaler 1 3>;
+
+    horizontal {
+        layers = <1>; // LOWER
+        input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
+                           <&zip_xy_to_scroll_mapper>,
+                           <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
+                           <&zip_scroll_scaler 1 3>;
+    };
 };
