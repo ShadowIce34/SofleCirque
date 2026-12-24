@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/mctechnology17
     - name: oleksandrmaslov
       url-base: https://github.com/oleksandrmaslov
+    - name: badjeff
+      url-base: https://github.com/badjeff
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
@@ -31,5 +33,15 @@ manifest:
     - name: zmk-pointing-acceleration
       remote: oleksandrmaslov
       revision: 0da8f97f8f2abb18fcc9d488b25357511922cf32
+    # Vibracion (DRV2605L). Fijado a 2024-09-22: las versiones nuevas cambian el
+    # nombre a DRV2605_ALT y zmk-output-behavior-listener ya no lo reconoce
+    # (compila, pero nunca vibra).
+    - name: zmk-drv2605-driver
+      remote: badjeff
+      revision: 81a386aa7b9b660de17ee4cc608a0ab9b1e1655f
+    # Decide cuando vibrar (clic, cambio de capa...)
+    - name: zmk-output-behavior-listener
+      remote: badjeff
+      revision: 92415c775ecf074c4d4463949c3d85560c54c51d
   self:
     path: config

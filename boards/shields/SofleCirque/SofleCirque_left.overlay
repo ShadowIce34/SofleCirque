@@ -63,3 +63,53 @@
 &left_encoder {
     status = "okay";
 };
+
+// --- Vibracion: DRV2605L por I2C (0x5A), mismos cables que el Cirque y la OLED ---
+&pro_micro_i2c {
+    drv2605: drv2605@5a {
+        compatible = "ti,drv2605";
+        reg = <0x5a>;
+        library = <6>;       // 6 = motor LRA; 1 a 5 = motor ERM
+        standby-ms = <1000>; // en reposo tras 1 s para ahorrar bateria
+    };
+};
+
+/ {
+    haptic: haptic {
+        compatible = "zmk,output-haptic-feedback";
+        driver = "drv2605";
+        device = <&drv2605>;
+    };
+
+    // force = numero de efecto del DRV2605L (1 = clic fuerte, 24 = toque breve)
+    hap_clk: hap_clk {
+        compatible = "zmk,output-behavior-generic";
+        #binding-cells = <0>;
+        device = <&haptic>;
+        force = <1>;
+    };
+
+    hap_lyr: hap_lyr {
+        compatible = "zmk,output-behavior-generic";
+        #binding-cells = <0>;
+        device = <&haptic>;
+        force = <24>;
+    };
+
+    // sources: 1 = cambio de capa, 4 = boton del mouse
+    haptic_on_click {
+        compatible = "zmk,output-behavior-listener";
+        layers = <0 1 2>;
+        sources = <4>;
+        tap-ms = <20>;
+        bindings = <&hap_clk>;
+    };
+
+    haptic_on_layer {
+        compatible = "zmk,output-behavior-listener";
+        layers = <0 1 2>;
+        sources = <1>;
+        tap-ms = <20>;
+        bindings = <&hap_lyr>;
+    };
+};
