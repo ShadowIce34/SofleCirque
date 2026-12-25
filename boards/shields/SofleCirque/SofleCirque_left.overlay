@@ -66,7 +66,7 @@
     status = "okay";
 };
 
-// Trackball de la mitad derecha. Presionar la bola es clic derecho.
+// Trackball de la mitad derecha. Presionar la bola es clic izquierdo.
 // El clic central (rueda del mouse, para CAD) esta en la tecla junto a Raise.
 //   Normal:            arriba/abajo hace scroll; izquierda/derecha cambia de
 //                      pestana (Ctrl+Shift+Tab / Ctrl+Tab), una por giro.
@@ -83,19 +83,11 @@
         threshold = <10>; // mas alto = hay que girar mas
         reset-ms = <250>; // pausa para poder hacer otro cambio
     };
-
-    ball_right_click: ball_right_click {
-        compatible = "zmk,input-processor-code-mapper";
-        #input-processor-cells = <0>;
-        type = <INPUT_EV_KEY>;
-        map = <INPUT_BTN_0 INPUT_BTN_1>;
-    };
 };
 
 &trackball_listener {
     status = "okay";
-    input-processors = <&ball_right_click>,
-                       <&zip_xy_transform TRACKBALL_ROTATION>,
+    input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
                        <&tab_swipe>,
                        <&zip_xy_to_scroll_mapper>,
                        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
@@ -103,8 +95,7 @@
 
     horizontal {
         layers = <1>; // LOWER
-        input-processors = <&ball_right_click>,
-                           <&zip_xy_transform TRACKBALL_ROTATION>,
+        input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
                            <&zip_xy_to_scroll_mapper>,
                            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
                            <&zip_scroll_scaler 1 3>;
