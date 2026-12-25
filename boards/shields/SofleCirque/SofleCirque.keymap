@@ -136,7 +136,7 @@
 &trans  &kp K_COPY       &kp UP_ARROW    &kp K_PASTE           &kp END               &kp K_CUT                    &kp CARET     &kp MINUS  &kp PLUS       &kp EQUAL         &kp LEFT_BRACKET      &kp RIGHT_BRACKET
 &trans  &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT             &kp K_UNDO            &kp PRCNT                    &kp ASTERISK  &kp AMPS   &kp LESS_THAN  &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
 &trans  &kp PRINTSCREEN  &kp APOS        &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &kp CLEAR  &trans    &trans  &kp AT        &kp DOT    &kp SLASH      &kp BACKSLASH     &kp LEFT_BRACE        &kp RIGHT_BRACE
-                         &trans          &trans                &trans                &trans     &trans    &trans  &trans        &trans     &mkp LCLK     &trans
+                         &trans          &trans                &trans                &trans     &trans    &trans  &trans        &trans     &mkp RCLK     &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp LC(Y) LC(Z)>; // derecho: rehacer / deshacer
