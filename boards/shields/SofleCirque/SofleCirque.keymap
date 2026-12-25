@@ -110,13 +110,14 @@
 &kp ESC         &kp N1  &kp N2    &kp N3    &kp N4  &kp N5                                       &kp N6         &kp N7  &kp N8     &kp N9      &kp N0    &kp MINUS
 &kp TAB         &kp Q   &kp W     &kp E     &kp R   &kp T                                        &kp Y          &kp U   &kp I      &kp O       &kp P     &kp LEFT_BRACKET
 &kp LCTRL       &kp A   &kp S     &kp D     &kp F   &kp G                                        &kp H          &kp J   &kp K      &kp L       &kp SEMI  &kp SQT
-&kp LEFT_SHIFT  &kp Z   &kp X     &kp C     &kp V   &kp B         &kp C_MUTE    &kp PRINTSCREEN  &kp N          &kp M   &kp COMMA  &kp DOT     &kp FSLH  &kp RSHFT
+&kp LEFT_SHIFT  &kp Z   &kp X     &kp C     &kp V   &kp B         &kp C_MUTE    &kp LC(N0)       &kp N          &kp M   &kp COMMA  &kp DOT     &kp FSLH  &kp RSHFT
                         &kp LGUI  &kp CAPS  &mo 1   &kp LEFT_ALT  &kp SPACE     &kp KP_ENTER     &kp BACKSPACE  &mo 2   &mkp RCLK  &kp DELETE
             >;
 
             sensor-bindings =
                 <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>,
-                <&scroll_encoder>;
+                // Encoder derecho: zoom (Ctrl + y Ctrl -). Presionarlo: zoom al 100 % (Ctrl 0)
+                <&inc_dec_kp LC(KP_PLUS) LC(KP_MINUS)>;
         };
 
         lower_layer {
@@ -138,7 +139,7 @@
                          &trans          &trans                &trans                &trans     &trans    &trans  &trans        &trans     &trans         &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp LC(Y) LC(Z)>; // derecho: rehacer / deshacer
         };
 
         raise_layer {

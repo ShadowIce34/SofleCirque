@@ -66,7 +66,8 @@
     status = "okay";
 };
 
-// Trackball de la mitad derecha. Presionar la bola es clic izquierdo.
+// Trackball de la mitad derecha. Presionar la bola es clic central
+// (el de la rueda del mouse), para mover u orbitar la vista en CAD.
 //   Normal:            arriba/abajo hace scroll; izquierda/derecha cambia de
 //                      pestana (Ctrl+Shift+Tab / Ctrl+Tab), una por giro.
 //   Manteniendo Lower: scroll vertical y horizontal.
@@ -82,11 +83,19 @@
         threshold = <10>; // mas alto = hay que girar mas
         reset-ms = <250>; // pausa para poder hacer otro cambio
     };
+
+    ball_middle_click: ball_middle_click {
+        compatible = "zmk,input-processor-code-mapper";
+        #input-processor-cells = <0>;
+        type = <INPUT_EV_KEY>;
+        map = <INPUT_BTN_0 INPUT_BTN_2>;
+    };
 };
 
 &trackball_listener {
     status = "okay";
-    input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
+    input-processors = <&ball_middle_click>,
+                       <&zip_xy_transform TRACKBALL_ROTATION>,
                        <&tab_swipe>,
                        <&zip_xy_to_scroll_mapper>,
                        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
@@ -94,7 +103,8 @@
 
     horizontal {
         layers = <1>; // LOWER
-        input-processors = <&zip_xy_transform TRACKBALL_ROTATION>,
+        input-processors = <&ball_middle_click>,
+                           <&zip_xy_transform TRACKBALL_ROTATION>,
                            <&zip_xy_to_scroll_mapper>,
                            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
                            <&zip_scroll_scaler 1 3>;
